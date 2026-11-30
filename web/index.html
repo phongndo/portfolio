@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#080808" />
     <meta
       name="description"
-      content="Phong N Do is a computer science student at UC Davis and an LLVM contributor who builds developer tools in C++, Rust, Zig, and TypeScript."
+      content="Phong N Do is a computer science student at UC Davis and an LLVM contributor who builds compilers and developer tools in C++, Rust, TypeScript, and Lean."
     />
     <meta name="author" content="Phong N Do" />
     <meta name="robots" content="max-image-preview:large" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="Phong N Do" />
     <meta
       property="og:description"
-      content="CS at UC Davis. LLVM contributor. Developer tools in C++, Rust, and Zig."
+      content="CS at UC Davis. LLVM contributor. Compilers and developer tools in C++, Rust, and Lean."
     />
     <meta property="og:url" content="@SITE_URL@" />
     <meta property="og:image" content="@SITE_URL@og.jpg" />
@@ -49,7 +49,7 @@
           "url": "@SITE_URL@",
           "image": "@SITE_URL@og.jpg",
           "email": "mailto:origin@phongndo.com",
-          "description": "Computer science student at UC Davis and LLVM contributor who builds developer tools.",
+          "description": "Computer science student at UC Davis and LLVM contributor who builds compilers and developer tools.",
           "affiliation": {
             "@type": "CollegeOrUniversity",
             "name": "University of California, Davis"
@@ -65,6 +65,9 @@
             "C++",
             "Rust",
             "Zig",
+            "TypeScript",
+            "Lean",
+            "Formal verification",
             "Developer tools"
           ],
           "sameAs": [
@@ -115,15 +118,45 @@
           <h2 id="projects"><span aria-hidden="true">#</span> projects</h2>
           <ul>
             <li>
-              - [<a href="https://github.com/phongndo/1harness">1harness</a>]<span class="url"
-                >(https://github.com/phongndo/1harness)</span
-              >: one terminal UI for Claude Code, Codex, and OpenCode, with threads that outlive the
-              terminal, in TypeScript.
+              - [<a href="https://github.com/phongndo/yin">Yin</a>]<span class="url"
+                >(https://github.com/phongndo/yin)</span
+              >: review your coding agent's changes in the browser the way you'd review a pull
+              request, in TypeScript.
             </li>
             <li>
-              - [<a href="https://github.com/phongndo/patch">Patch</a>]<span class="url"
-                >(https://github.com/phongndo/patch)</span
-              >: native diff reviewer for macOS, Linux, and Windows in Zig.
+              - [<a href="https://github.com/phongndo/rex-mcp">rex-mcp</a>]<span class="url"
+                >(https://github.com/phongndo/rex-mcp)</span
+              >: MCP server that lets agents drive the Rex terminal multiplexer, with permissions
+              you control, in Rust.
+            </li>
+            <li>
+              - [<a href="https://github.com/phongndo/ir-lean">ir-lean</a>]<span class="url"
+                >(https://github.com/phongndo/ir-lean)</span
+              >: Lean backend for LLVM IR, to prove things about the code a compiler actually
+              produced, in C++ and Lean.
+            </li>
+            <li>
+              - [<a href="https://github.com/phongndo/fai">fai</a>]<span class="url"
+                >(https://github.com/phongndo/fai)</span
+              >: compiler built as libraries around one IR whose semantics is defined in Lean, in
+              Rust.
+            </li>
+            <li>
+              - [<a href="https://github.com/phongndo/alive2-mcp">alive2-mcp</a>]<span class="url"
+                >(https://github.com/phongndo/alive2-mcp)</span
+              >: MCP server and CLI for checking LLVM IR transformations with Alive2, in Go.
+            </li>
+            <li>
+              - [<a href="https://github.com/phongndo/1harness">1harness</a>]<span class="url"
+                >(https://github.com/phongndo/1harness)</span
+              >: one terminal UI for Claude Code, Codex, OpenCode, and ACP agents, with threads that
+              outlive the terminal, in TypeScript.
+            </li>
+            <li>
+              - [<a href="https://github.com/phongndo/lemma">Lemma</a>]<span class="url"
+                >(https://github.com/phongndo/lemma)</span
+              >: agent harness for coding, writing, and research where every part, including the
+              agent loop, is a replaceable plugin, in TypeScript.
             </li>
             <li>
               - [<a href="https://github.com/phongndo/mark">Mark</a>]<span class="url"
@@ -136,6 +169,11 @@
               >: fast, isolated copy-on-write workspaces for parallel work in C++.
             </li>
             <li>
+              - [<a href="https://github.com/phongndo/leetvim">leetvim</a>]<span class="url"
+                >(https://github.com/phongndo/leetvim)</span
+              >: LeetCode in your terminal, solved in your own vim, in C++.
+            </li>
+            <li>
               - [<a href="https://github.com/phongndo/syntaxmate">Syntaxmate</a>]<span class="url"
                 >(https://github.com/phongndo/syntaxmate)</span
               >: TextMate syntax highlighting library in Rust.
@@ -146,15 +184,9 @@
               >: terminal multiplexer focused on performance and extensibility in C++.
             </li>
             <li>
-              - [<a href="https://github.com/phongndo/lemma">Lemma</a>]<span class="url"
-                >(https://github.com/phongndo/lemma)</span
-              >: agent harness for coding, writing, and research where every part, including the
-              agent loop, is a replaceable plugin, in TypeScript.
-            </li>
-            <li>
               - [<a href="https://github.com/phongndo/petty">Petty</a>]<span class="url"
                 >(https://github.com/phongndo/petty)</span
-              >: experimental Electron terminal multiplexer built on libghostty.
+              >: experimental Electron terminal multiplexer built on libghostty, with a Zig daemon.
             </li>
           </ul>
         </section>
