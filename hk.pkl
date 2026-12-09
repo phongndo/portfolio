@@ -6,6 +6,9 @@ local project = new Mapping<String, Step> {
     fix = "nix develop --command just fmt && nix develop --command just check"
     stage = List(
       "justfile",
+      "alchemy.run.ts",
+      "package.json",
+      "tsconfig.json",
       "src/**/*.cpp",
       "src/**/*.hpp",
       "CMakeLists.txt",

@@ -32,9 +32,6 @@
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
 
-# The pages.dev hosts mirror the site; keep them out of search results.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
+# Scratch copies of the site on workers.dev; keep them out of search results.
+https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex

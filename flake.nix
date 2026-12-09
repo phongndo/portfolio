@@ -29,7 +29,7 @@
               emscripten
               just
               hk
-              wrangler
+              bun
               watchexec
               browser-sync
               nixfmt

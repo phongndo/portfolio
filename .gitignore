@@ -1,5 +1,6 @@
 .direnv/
-.wrangler/
+.alchemy/
+node_modules/
 hk.local.pkl
 build/
 dist/

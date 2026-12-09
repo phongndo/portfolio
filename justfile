@@ -3,10 +3,13 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
-setup: hooks configure-native configure-web
+setup: hooks install configure-native configure-web
 
 hooks:
     hk install
+
+install:
+    bun install --frozen-lockfile
 
 configure-native:
     cmake --preset native-debug
@@ -61,14 +64,14 @@ fmt:
     clang-format -i $(find src -type f \( -name '*.cpp' -o -name '*.hpp' \))
     cmake-format -i CMakeLists.txt
     nixfmt flake.nix
-    oxfmt --write CMakePresets.json '.github/**/*.yml' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
+    oxfmt --write alchemy.run.ts package.json tsconfig.json CMakePresets.json '.github/**/*.yml' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
 
 fmt-check:
     just --fmt --check
     clang-format --dry-run --Werror $(find src -type f \( -name '*.cpp' -o -name '*.hpp' \))
     cmake-format --check CMakeLists.txt
     nixfmt --check flake.nix
-    oxfmt --check CMakePresets.json '.github/**/*.yml' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
+    oxfmt --check alchemy.run.ts package.json tsconfig.json CMakePresets.json '.github/**/*.yml' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
 
 lint: configure-native configure-web
     #!/usr/bin/env bash
@@ -107,6 +110,9 @@ lint: configure-native configure-web
     actionlint
     hk validate
 
+typecheck: install
+    bun run typecheck
+
 flake-check:
     nix flake check
 
@@ -140,7 +146,22 @@ web-budget: build-web
     check_asset CSS $((3 * 1024)) "$site"/styles.*.css
     check_asset HTML $((8 * 1024)) "$site"/index.html
 
-check: flake-check fmt-check lint build-native web-budget
+check: flake-check fmt-check lint typecheck build-native web-budget
+
+# Preview the infrastructure changes a deploy would make.
+plan stage="prod": install
+    bun alchemy plan --stage "{{ stage }}"
+
+# Build the site and publish it with the rest of its Cloudflare infrastructure. Asset names come
+# from the commit and are cached for a year, so production ships only committed code.
+deploy stage="prod": install
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ "{{ stage }}" == prod && -n "$(git status --porcelain)" ]]; then
+      echo "Commit or stash your changes before deploying to prod." >&2
+      exit 1
+    fi
+    bun alchemy deploy --stage "{{ stage }}"
 
 clean:
     cmake -E remove_directory build
