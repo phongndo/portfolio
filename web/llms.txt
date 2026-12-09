@@ -11,10 +11,10 @@
 
 ## Projects
 
-- [alive2-mcp](https://github.com/phongndo/alive2-mcp): MCP server and CLI for checking LLVM IR transformations with Alive2, so an agent can prove or refute that an optimization is correct. Listed in the MCP Registry. Go.
 - [Syntaxmate](https://github.com/phongndo/syntaxmate): Rust syntax highlighter powered by TextMate grammars, with bundled languages and themes, incremental highlighting, and no native Oniguruma dependency. In its published benchmarks it is 5.7x faster than vscode-textmate (VS Code's engine) at steady state with identical scope output, and 5.5x faster than Shiki end to end. Rust.
 - [Yin](https://github.com/phongndo/yin): review a coding agent's changes in the browser the way you'd review a pull request, then send your line comments back to the agent. Read-only on your repository. macOS and Linux. TypeScript.
 - [ssg](https://github.com/phongndo/ssg): a fast, headless, keyboard-driven window manager for macOS, scriptable from Lua, the shell, and agents. Summon apps by key and move, resize, and focus windows; works with System Integrity Protection on. C++.
+- [alive2-mcp](https://github.com/phongndo/alive2-mcp): MCP server and CLI for checking LLVM IR transformations with Alive2, so an agent can prove or refute that an optimization is correct. Listed in the MCP Registry. Go.
 
 ## Work
 
