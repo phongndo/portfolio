@@ -32,13 +32,13 @@ if(EMSCRIPTEN)
     set(ASSET_VERSION dev)
   endif()
   execute_process(
-    COMMAND git log -1 --format=%cs
+    COMMAND git log -1 --format=%cI
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     OUTPUT_VARIABLE SITE_UPDATED
     OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET
   )
   if(NOT SITE_UPDATED)
-    string(TIMESTAMP SITE_UPDATED "%Y-%m-%d" UTC)
+    string(TIMESTAMP SITE_UPDATED "%Y-%m-%dT%H:%M:%SZ" UTC)
   endif()
 
   set(BUNDLE_NAME "portfolio.${ASSET_VERSION}")
