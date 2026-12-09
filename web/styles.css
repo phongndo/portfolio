@@ -94,11 +94,11 @@ body {
 
 .terminal {
   width: min(100%, 42rem);
-  margin-top: clamp(4.5rem, 9vh, 7rem);
+  margin-top: clamp(2rem, 5vh, 7rem);
 }
 
 section + section {
-  margin-top: 2.25rem;
+  margin-top: clamp(1.25rem, 2.6vh, 2.25rem);
 }
 
 .about p {
@@ -108,7 +108,7 @@ section + section {
 }
 
 h2 {
-  margin: 0 0 1.4rem;
+  margin: 0 0 clamp(0.75rem, 1.5vh, 1.4rem);
   color: rgb(232 232 228 / 58%);
   font: inherit;
 }
@@ -142,7 +142,7 @@ li a {
 }
 
 li + li {
-  margin-top: 0.75rem;
+  margin-top: clamp(0.35rem, 0.75vh, 0.75rem);
 }
 
 a {
@@ -169,7 +169,7 @@ a:focus-visible {
 }
 
 .legal {
-  margin-top: 2.75rem;
+  margin-top: clamp(1.5rem, 3vh, 2.75rem);
   color: rgb(232 232 228 / 38%);
   line-height: 1.55;
 }
