@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#080808" />
     <meta
       name="description"
-      content="Phong N Do is a computer science student at UC Davis and an LLVM contributor who builds compilers and developer tools in C++, Rust, TypeScript, and Lean."
+      content="Phong N Do is a computer science student at UC Davis and an LLVM contributor interested in mathematics, formal proofs in Lean, LLMs, and inference."
     />
     <meta name="author" content="Phong N Do" />
     <meta name="robots" content="max-image-preview:large" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="Phong N Do" />
     <meta
       property="og:description"
-      content="CS at UC Davis. LLVM contributor. Compilers and developer tools in C++, Rust, and Lean."
+      content="CS at UC Davis. LLVM contributor. Mathematics, formal proofs in Lean, LLMs, and inference."
     />
     <meta property="og:url" content="@SITE_URL@" />
     <meta property="og:image" content="@SITE_URL@og.jpg" />
@@ -49,7 +49,7 @@
           "url": "@SITE_URL@",
           "image": "@SITE_URL@og.jpg",
           "email": "mailto:origin@phongndo.com",
-          "description": "Computer science student at UC Davis and LLVM contributor who builds compilers and developer tools.",
+          "description": "Computer science student at UC Davis and LLVM contributor interested in mathematics, formal proofs in Lean, LLMs, and inference.",
           "affiliation": {
             "@type": "CollegeOrUniversity",
             "name": "University of California, Davis"
@@ -60,14 +60,17 @@
           ],
           "knowsAbout": [
             "Computer Science",
+            "Mathematics",
             "Compilers",
             "LLVM",
+            "Large language models",
             "C++",
             "Rust",
             "Zig",
             "TypeScript",
             "Lean",
             "Formal verification",
+            "Machine learning inference",
             "Developer tools"
           ],
           "sameAs": [
@@ -97,7 +100,10 @@
       <main class="terminal">
         <section class="about" aria-labelledby="about">
           <h2 id="about"><span aria-hidden="true">#</span> about</h2>
-          <p>CS @ UC Davis</p>
+          <p>
+            CS @ UC Davis and LLVM contributor. Into mathematics (formal proofs in Lean), LLMs, and
+            inference.
+          </p>
         </section>
 
         <section aria-labelledby="now">
@@ -106,11 +112,9 @@
             <li>
               - [<a href="https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aphongndo"
                 >LLVM</a
-              >]<span class="url">(https://github.com/llvm/llvm-project)</span>: some of my code
-              lives here. More soon.
+              >]<span class="url">(https://github.com/llvm/llvm-project)</span>: two patches merged
+              into the IR normalizer. More on the way.
             </li>
-            <li>- CloveGrowth: contract software engineer.</li>
-            <li>- CodeLab: software and infra engineer.<br />Building with IBM.</li>
           </ul>
         </section>
 
@@ -118,76 +122,37 @@
           <h2 id="projects"><span aria-hidden="true">#</span> projects</h2>
           <ul>
             <li>
+              - [<a href="https://github.com/phongndo/alive2-mcp">alive2-mcp</a>]<span class="url"
+                >(https://github.com/phongndo/alive2-mcp)</span
+              >: lets an agent prove or refute an LLVM optimization with Alive2, in Go. Listed in
+              the MCP Registry.
+            </li>
+            <li>
+              - [<a href="https://github.com/phongndo/syntaxmate">Syntaxmate</a>]<span class="url"
+                >(https://github.com/phongndo/syntaxmate)</span
+              >: TextMate syntax highlighter in Rust, 5.7&times; faster than VS Code's engine with
+              identical output.
+            </li>
+            <li>
               - [<a href="https://github.com/phongndo/yin">Yin</a>]<span class="url"
                 >(https://github.com/phongndo/yin)</span
               >: review your coding agent's changes in the browser the way you'd review a pull
               request, in TypeScript.
             </li>
             <li>
-              - [<a href="https://github.com/phongndo/rex-mcp">rex-mcp</a>]<span class="url"
-                >(https://github.com/phongndo/rex-mcp)</span
-              >: MCP server that lets agents drive the Rex terminal multiplexer, with permissions
-              you control, in Rust.
+              - [<a href="https://github.com/phongndo/ssg">ssg</a>]<span class="url"
+                >(https://github.com/phongndo/ssg)</span
+              >: fast, headless, keyboard-driven window manager for macOS, scriptable from Lua, the
+              shell, and agents, in C++.
             </li>
-            <li>
-              - [<a href="https://github.com/phongndo/ir-lean">ir-lean</a>]<span class="url"
-                >(https://github.com/phongndo/ir-lean)</span
-              >: Lean backend for LLVM IR, to prove things about the code a compiler actually
-              produced, in C++ and Lean.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/fai">fai</a>]<span class="url"
-                >(https://github.com/phongndo/fai)</span
-              >: compiler built as libraries around one IR whose semantics is defined in Lean, in
-              Rust.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/alive2-mcp">alive2-mcp</a>]<span class="url"
-                >(https://github.com/phongndo/alive2-mcp)</span
-              >: MCP server and CLI for checking LLVM IR transformations with Alive2, in Go.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/1harness">1harness</a>]<span class="url"
-                >(https://github.com/phongndo/1harness)</span
-              >: one terminal UI for Claude Code, Codex, OpenCode, and ACP agents, with threads that
-              outlive the terminal, in TypeScript.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/lemma">Lemma</a>]<span class="url"
-                >(https://github.com/phongndo/lemma)</span
-              >: agent harness for coding, writing, and research where every part, including the
-              agent loop, is a replaceable plugin, in TypeScript.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/mark">Mark</a>]<span class="url"
-                >(https://github.com/phongndo/mark)</span
-              >: fast, keyboard-first diff reviewer in Rust.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/hz">hz</a>]<span class="url"
-                >(https://github.com/phongndo/hz)</span
-              >: fast, isolated copy-on-write workspaces for parallel work in C++.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/leetvim">leetvim</a>]<span class="url"
-                >(https://github.com/phongndo/leetvim)</span
-              >: LeetCode in your terminal, solved in your own vim, in C++.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/syntaxmate">Syntaxmate</a>]<span class="url"
-                >(https://github.com/phongndo/syntaxmate)</span
-              >: TextMate syntax highlighting library in Rust.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/frame">Frame</a>]<span class="url"
-                >(https://github.com/phongndo/frame)</span
-              >: terminal multiplexer focused on performance and extensibility in C++.
-            </li>
-            <li>
-              - [<a href="https://github.com/phongndo/petty">Petty</a>]<span class="url"
-                >(https://github.com/phongndo/petty)</span
-              >: experimental Electron terminal multiplexer built on libghostty, with a Zig daemon.
-            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="work">
+          <h2 id="work"><span aria-hidden="true">#</span> work</h2>
+          <ul>
+            <li>- CloveGrowth: contract software engineer.</li>
+            <li>- CodeLab: software and infra engineer.<br />Building with IBM.</li>
           </ul>
         </section>
 

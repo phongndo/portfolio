@@ -1,32 +1,25 @@
 # Phong N Do
 
 > Phong N Do (also written Phong Do) is a computer science student at the University of
-> California, Davis, an LLVM contributor, and a software engineer who builds
-> compilers and developer tools: verified compiler infrastructure, MCP
-> servers, terminal multiplexers, diff reviewers, syntax highlighters, and
-> agent harnesses, mostly in C++, Rust, TypeScript, and Lean. His site is https://phong.computer/.
+> California, Davis, and an LLVM contributor with patches merged upstream. He is
+> interested in mathematics (formal proofs in Lean), LLMs, and inference.
+> His site is https://phong.computer/.
 
 ## Now
 
 - [LLVM](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aphongndo): contributor to the LLVM compiler infrastructure. His patches "[IRNormalizer] Keep memory accesses in program order" (https://github.com/llvm/llvm-project/pull/237128) and "[IRNormalizer] Don't sink allocas" (https://github.com/llvm/llvm-project/pull/238656) were merged into LLVM, with more on the way.
-- CloveGrowth: contract software engineer.
-- CodeLab at UC Davis: software and infrastructure engineer, building with IBM.
 
 ## Projects
 
+- [alive2-mcp](https://github.com/phongndo/alive2-mcp): MCP server and CLI for checking LLVM IR transformations with Alive2, so an agent can prove or refute that an optimization is correct. Listed in the MCP Registry. Go.
+- [Syntaxmate](https://github.com/phongndo/syntaxmate): Rust syntax highlighter powered by TextMate grammars, with bundled languages and themes, incremental highlighting, and no native Oniguruma dependency. In its published benchmarks it is 5.7x faster than vscode-textmate (VS Code's engine) at steady state with identical scope output, and 5.5x faster than Shiki end to end. Rust.
 - [Yin](https://github.com/phongndo/yin): review a coding agent's changes in the browser the way you'd review a pull request, then send your line comments back to the agent. Read-only on your repository. macOS and Linux. TypeScript.
-- [rex-mcp](https://github.com/phongndo/rex-mcp): MCP server for the Rex terminal multiplexer that lets AI agents open sessions, split panes, run commands, and wait for output, locally or remotely, with per-client permissions. Rust.
-- [ir-lean](https://github.com/phongndo/ir-lean): a Lean backend for LLVM IR. LLVM IR goes in and Lean comes out, so you can prove things about the code a compiler actually produced; it has proofs for zlib's Adler32 and CRC32 and for 87 functions from LLVM itself. C++ and Lean.
-- [fai](https://github.com/phongndo/fai): a compiler built as libraries around one IR, FIR, whose semantics is defined in Lean; the Rust compiler is checked against that definition by proofs, proved checkers, and differential tests. Rust and Lean.
-- [alive2-mcp](https://github.com/phongndo/alive2-mcp): MCP server and CLI for checking LLVM IR transformations with Alive2, so an agent can prove or refute that an optimization is correct. Go.
-- [1harness](https://github.com/phongndo/1harness): one terminal UI for Claude Code, Codex, OpenCode, and Agent Client Protocol agents, with threads that run in a background server, outlive the terminal, and can delegate work to each other. TypeScript.
-- [Lemma](https://github.com/phongndo/lemma): agent harness for coding, writing, and research where every part, including the agent loop, is a replaceable plugin. TypeScript.
-- [Mark](https://github.com/phongndo/mark): fast, keyboard-first Git diff reviewer for the terminal. Rust.
-- [hz](https://github.com/phongndo/hz): fast, isolated copy-on-write workspaces for parallel work by humans and agents. C++.
-- [leetvim](https://github.com/phongndo/leetvim): LeetCode in the terminal, solved in your own nvim or vim running inside it. C++.
-- [Syntaxmate](https://github.com/phongndo/syntaxmate): TextMate syntax highlighting library with bundled grammars and themes. Rust.
-- [Frame](https://github.com/phongndo/frame): terminal multiplexer focused on performance and extensibility. C++.
-- [Petty](https://github.com/phongndo/petty): experimental Electron terminal multiplexer built on libghostty, with a Zig daemon.
+- [ssg](https://github.com/phongndo/ssg): a fast, headless, keyboard-driven window manager for macOS, scriptable from Lua, the shell, and agents. Summon apps by key and move, resize, and focus windows; works with System Integrity Protection on. C++.
+
+## Work
+
+- CloveGrowth: contract software engineer.
+- CodeLab at UC Davis: software and infrastructure engineer, building with IBM.
 
 ## Contact
 
