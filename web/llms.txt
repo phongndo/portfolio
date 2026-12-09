@@ -5,9 +5,11 @@
 > interested in mathematics (formal proofs in Lean), LLMs, and inference.
 > His site is https://phong.computer/.
 
-## Now
+## Work
 
 - [LLVM](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aphongndo): contributor to the LLVM compiler infrastructure. His patches "[IRNormalizer] Keep memory accesses in program order" (https://github.com/llvm/llvm-project/pull/237128) and "[IRNormalizer] Don't sink allocas" (https://github.com/llvm/llvm-project/pull/238656) were merged into LLVM, with more on the way.
+- CloveGrowth: contract software engineer.
+- CodeLab at UC Davis: software and infrastructure engineer, building with IBM.
 
 ## Projects
 
@@ -15,11 +17,6 @@
 - [Yin](https://github.com/phongndo/yin): review a coding agent's changes in the browser the way you'd review a pull request, then send your line comments back to the agent. Read-only on your repository. macOS and Linux. TypeScript.
 - [ssg](https://github.com/phongndo/ssg): a fast, headless, keyboard-driven window manager for macOS, scriptable from Lua, the shell, and agents. Summon apps by key and move, resize, and focus windows; works with System Integrity Protection on. C++.
 - [alive2-mcp](https://github.com/phongndo/alive2-mcp): MCP server and CLI for checking LLVM IR transformations with Alive2, so an agent can prove or refute that an optimization is correct. Listed in the MCP Registry. Go.
-
-## Work
-
-- CloveGrowth: contract software engineer.
-- CodeLab at UC Davis: software and infrastructure engineer, building with IBM.
 
 ## Contact
 
