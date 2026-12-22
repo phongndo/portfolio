@@ -49,6 +49,14 @@ export default Alchemy.Stack(
         zoneTag: zone.zoneId,
         autoInstall: true,
       }).pipe(adopt(true));
+
+      // Bot detection adds an inline script that differs on every request, so the CSP can't allow it.
+      // The site is static files with nothing to protect from bots.
+      yield* Cloudflare.BotManagement.BotManagement("Bots", {
+        zoneId: zone.zoneId,
+        fightMode: false,
+        enableJs: false,
+      });
     }
 
     return { url: site.url };
