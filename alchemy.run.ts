@@ -36,7 +36,8 @@ export default Alchemy.Stack(
         notFoundHandling: "404-page",
       },
       // Production answers only on its own domain, so no workers.dev mirror competes in search.
-      domain: prod ? domain : undefined,
+      // Visitors to www are sent there too.
+      domain: prod ? { name: domain, redirects: [`www.${domain}`] } : undefined,
       workersDev: !prod,
     });
 
