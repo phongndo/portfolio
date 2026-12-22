@@ -2,21 +2,20 @@
 
 > Phong N Do (also written Phong Do) is a computer science student at the University of
 > California, Davis, and an LLVM contributor with patches merged upstream. He is
-> interested in mathematics (formal proofs in Lean), LLMs, and inference.
+> interested in mathematics (formal proofs in Lean), compilers, LLMs, and inference.
 > His site is https://phong.computer/.
 
 ## Work
 
-- [LLVM](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aphongndo): contributor to the LLVM compiler infrastructure. His patches "[IRNormalizer] Keep memory accesses in program order" (https://github.com/llvm/llvm-project/pull/237128) and "[IRNormalizer] Don't sink allocas" (https://github.com/llvm/llvm-project/pull/238656) were merged into LLVM, with more on the way.
+- [LLVM](https://github.com/llvm/llvm-project): contributor to the LLVM compiler infrastructure, focused on the middle-end optimizer. [His pull requests](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3Aphongndo) include "[IRNormalizer] Keep memory accesses in program order" (https://github.com/llvm/llvm-project/pull/237128) and "[IRNormalizer] Don't sink allocas" (https://github.com/llvm/llvm-project/pull/238656), both merged.
 - CloveGrowth: contract software engineer.
 - CodeLab at UC Davis: software and infrastructure engineer, building with IBM.
 
 ## Projects
 
-- [Syntaxmate](https://github.com/phongndo/syntaxmate): Rust syntax highlighter powered by TextMate grammars, with bundled languages and themes, incremental highlighting, and no native Oniguruma dependency. In its published benchmarks it is 5.7x faster than vscode-textmate (VS Code's engine) at steady state with identical scope output, and 5.5x faster than Shiki end to end. Rust.
-- [Yin](https://github.com/phongndo/yin): review a coding agent's changes in the browser the way you'd review a pull request, then send your line comments back to the agent. Read-only on your repository. macOS and Linux. TypeScript.
-- [ssg](https://github.com/phongndo/ssg): a fast, headless, keyboard-driven window manager for macOS, scriptable from Lua, the shell, and agents. Summon apps by key and move, resize, and focus windows; works with System Integrity Protection on. C++.
-- [alive2-mcp](https://github.com/phongndo/alive2-mcp): MCP server and CLI for checking LLVM IR transformations with Alive2, so an agent can prove or refute that an optimization is correct. Listed in the MCP Registry. Go.
+- [as-if](https://github.com/phongndo/as-if): making faster, mathematically verified computation available to everyone. Studies fast floating-point code that keeps every bit a caller can observe; each study pairs a faster algorithm with a stated contract, a Lean proof or an exhaustive test, a check of the compiled instructions, and measurements. Lean, C, C++, Metal, and CUDA.
+- [nanbeige-metal](https://github.com/phongndo/nanbeige-metal): from-scratch inference engine for Nanbeige4.3-3B on Apple Silicon, with DFlash2 speculative decoding, a 524,288-token context, and an OpenAI-compatible server. In its published benchmark on an M4 Max it averages 193 tokens per second, against 106 for llama.cpp with the same draft model. Metal and C++.
+- [nixos-config](https://github.com/phongndo/nixos-config): NixOS and nix-darwin configuration for all his machines. Nix.
 
 ## Contact
 
@@ -25,7 +24,3 @@
 - [LinkedIn](https://www.linkedin.com/in/phongndo/)
 - [X](https://x.com/0xphony)
 - [Instagram](https://instagram.com/23phg)
-
-## About this site
-
-- [Source](https://github.com/phongndo/portfolio): written in C++23 and compiled to WebAssembly. The background is a raymarched 3D slice of a 4D surface that blends Schoen's gyroid with Schwarz's P surface, rendered with WebGL2.
