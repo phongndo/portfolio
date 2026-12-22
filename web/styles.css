@@ -1,14 +1,15 @@
 @font-face {
-  font-family: "New Computer Modern";
-  font-style: italic;
+  font-family: "Commit Mono";
+  font-weight: 400;
   font-display: swap;
-  src: url("fonts/newcm-italic.woff2") format("woff2");
+  src: url("fonts/commit-mono.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "Commit Mono";
+  font-weight: 700;
   font-display: swap;
-  src: url("fonts/commit-mono.woff2") format("woff2");
+  src: url("fonts/commit-mono-bold.woff2") format("woff2");
 }
 
 :root {
@@ -80,11 +81,11 @@ body {
 }
 
 .identity h1 {
-  margin: 0 0 0 -0.04em;
+  margin: 0;
   color: rgb(242 242 238 / 96%);
-  font:
-    italic 2.8rem/1 "New Computer Modern",
-    serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .identity time {

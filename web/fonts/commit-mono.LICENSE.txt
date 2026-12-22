@@ -1,6 +1,6 @@
 Copyright 2023 Commit Mono authors (https://github.com/eigilnikolajsen/commit-mono)
 
-This copy is subset to Latin for the web.
+These copies are subset for the web: the regular weight to Latin, the bold to ASCII.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
