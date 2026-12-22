@@ -31,7 +31,10 @@ using Digest = std::array<std::uint8_t, 32>;
                                      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
 
   // The message ends with a one bit, zeros, and its length in bits.
-  std::string padded{message};
+  // It is appended because Clang cannot construct a string from it at compile time
+  // with GCC's standard library.
+  std::string padded;
+  padded += message;
   padded.push_back('\x80');
   padded.resize((padded.size() + 8 + 63) / 64 * 64);
   for (std::size_t i = 0; i < 8; ++i) {
