@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>@SITE_URL@</loc>
-    <lastmod>@SITE_UPDATED@</lastmod>
+    <loc>https://phong.computer/</loc>
+    <lastmod>@UPDATED@</lastmod>
   </url>
   <url>
-    <loc>@SITE_URL@llms.txt</loc>
-    <lastmod>@SITE_UPDATED@</lastmod>
+    <loc>https://phong.computer/llms.txt</loc>
+    <lastmod>@UPDATED@</lastmod>
   </url>
 </urlset>

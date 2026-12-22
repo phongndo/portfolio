@@ -23,7 +23,14 @@ export default Alchemy.Stack(
       command: "just build-web",
       outdir: "build/web-release/site",
       memo: {
-        include: ["src/**", "web/**", "CMakeLists.txt", "CMakePresets.json", "flake.lock"],
+        include: [
+          "src/**",
+          "tools/**",
+          "web/**",
+          "CMakeLists.txt",
+          "CMakePresets.json",
+          "flake.lock",
+        ],
       },
       assets: {
         notFoundHandling: "404-page",

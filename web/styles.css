@@ -2,14 +2,14 @@
   font-family: "Commit Mono";
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/commit-mono.woff2") format("woff2");
+  src: url("/fonts/commit-mono.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "Commit Mono";
   font-weight: 700;
   font-display: swap;
-  src: url("fonts/commit-mono-bold.woff2") format("woff2");
+  src: url("/fonts/commit-mono-bold.woff2") format("woff2");
 }
 
 :root {

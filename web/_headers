@@ -1,6 +1,6 @@
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'sha256-@STYLE_HASH@'; upgrade-insecure-requests
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
@@ -8,24 +8,22 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
 
-/portfolio.*
+# Named after their content.
+/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/styles.*
-  Cache-Control: public, max-age=31536000, immutable
-
-/favicon.*
-  Cache-Control: public, max-age=31536000, immutable
-
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-
+# A visitor who returns within a day sees the page at once, while the browser checks for a newer one.
+# Cloudflare sends the links ahead of the page as early hints.
 /
-  Cache-Control: public, max-age=0, must-revalidate
-  Link: </@BUNDLE_NAME@.wasm>; rel=preload; as=fetch; type=application/wasm; crossorigin
+  Cache-Control: public, max-age=0, stale-while-revalidate=86400
+  Link: </fonts/commit-mono.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Link: </fonts/commit-mono-bold.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Link: </portfolio.js>; rel=modulepreload
+  Link: </portfolio.wasm>; rel=preload; as=fetch; type="application/wasm"; crossorigin
+
+# Search engines want an icon that stays at one address.
+/favicon.*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 # Link previews may load the card from other sites.
 /og.jpg

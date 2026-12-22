@@ -12,9 +12,9 @@
     <meta name="author" content="Phong N Do" />
     <meta name="robots" content="max-image-preview:large" />
 
-    <link rel="canonical" href="@SITE_URL@" />
-    <link rel="icon" href="@FAVICON_PNG_NAME@" type="image/png" sizes="64x64" />
-    <link rel="icon" href="@FAVICON_SVG_NAME@" type="image/svg+xml" sizes="any" />
+    <link rel="canonical" href="https://phong.computer/" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
@@ -24,8 +24,8 @@
       property="og:description"
       content="CS at UC Davis. LLVM contributor. Mathematics, formal proofs in Lean, LLMs, and inference."
     />
-    <meta property="og:url" content="@SITE_URL@" />
-    <meta property="og:image" content="@SITE_URL@og.jpg" />
+    <meta property="og:url" content="https://phong.computer/" />
+    <meta property="og:image" content="https://phong.computer/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Phong N Do beside a dark gyroid sculpture" />
@@ -37,17 +37,17 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
-        "url": "@SITE_URL@",
-        "dateModified": "@SITE_UPDATED@",
+        "url": "https://phong.computer/",
+        "dateModified": "@UPDATED@",
         "mainEntity": {
           "@type": "Person",
-          "@id": "@SITE_URL@#person",
+          "@id": "https://phong.computer/#person",
           "name": "Phong N Do",
           "alternateName": "Phong Do",
           "givenName": "Phong",
           "familyName": "Do",
-          "url": "@SITE_URL@",
-          "image": "@SITE_URL@og.jpg",
+          "url": "https://phong.computer/",
+          "image": "https://phong.computer/og.jpg",
           "email": "mailto:origin@phongndo.com",
           "description": "Computer science student at UC Davis and LLVM contributor interested in mathematics, formal proofs in Lean, LLMs, and inference.",
           "affiliation": {
@@ -82,17 +82,16 @@
         }
       }
     </script>
-    <link rel="preload" href="fonts/commit-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/commit-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
-      href="fonts/commit-mono-bold.woff2"
+      href="/fonts/commit-mono-bold.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="@STYLE_NAME@" />
-    <link rel="preload" href="@BUNDLE_NAME@.wasm" as="fetch" type="application/wasm" crossorigin />
-    <script src="@BUNDLE_NAME@.js" defer></script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/portfolio.js"></script>
   </head>
   <body>
     <canvas id="background" aria-hidden="true"></canvas>
@@ -100,7 +99,7 @@
     <div class="frame">
       <header class="identity">
         <h1>Phong N Do</h1>
-        <time datetime="@COPYRIGHT_YEAR@">@COPYRIGHT_YEAR@</time>
+        <time datetime="@YEAR@">@YEAR@</time>
       </header>
 
       <main class="terminal">
@@ -178,10 +177,7 @@
       </main>
 
       <footer class="legal">
-        <small
-          >&copy; <time datetime="@COPYRIGHT_YEAR@">@COPYRIGHT_YEAR@</time> Phong N Do. All rights
-          reserved.</small
-        >
+        <small>&copy; <time datetime="@YEAR@">@YEAR@</time> Phong N Do. All rights reserved.</small>
       </footer>
     </div>
   </body>

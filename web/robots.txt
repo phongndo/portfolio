@@ -26,4 +26,4 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: @SITE_URL@sitemap.xml
+Sitemap: https://phong.computer/sitemap.xml
