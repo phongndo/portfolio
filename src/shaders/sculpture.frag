@@ -19,7 +19,7 @@ layout(std140) uniform Scene {
   float time;
   float scroll;
   float text_edge;
-  float narrow;
+  float above;
 };
 
 flat in vec3 eye;
@@ -175,7 +175,7 @@ void main() {
   vec2 uv = gl_FragCoord.xy / resolution;
   float beside = mix(0.30, 1.0, smoothstep(text_edge - 0.04, text_edge + 0.14, uv.x));
   float under = mix(1.0, 0.28, smoothstep(0.06, 0.45, scroll));
-  float clearing = mix(beside, under, narrow);
+  float clearing = mix(beside, under, above);
   vec2 edges = smoothstep(0.0, 0.08, uv) * smoothstep(0.0, 0.08, 1.0 - uv);
   float frame = 0.65 + 0.35 * edges.x * edges.y;
   // Gradients this dark show their steps, so noise finer than a step hides them.

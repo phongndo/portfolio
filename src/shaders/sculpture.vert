@@ -15,7 +15,7 @@ layout(std140) uniform Scene {
   // The right edge of the text column, as a fraction of the width.
   float text_edge;
   // From 0 with the sculpture beside the text to 1 with it above.
-  float narrow;
+  float above;
 };
 
 // The view's axes, camera, and lights in the sculpture's own axes, where its

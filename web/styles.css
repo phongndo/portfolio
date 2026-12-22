@@ -13,6 +13,9 @@
 }
 
 :root {
+  /* Lines close up a little where a short window would otherwise not fit them. */
+  --line: clamp(1.3rem, 3.5vh - 0.6rem, 1.6rem);
+
   color-scheme: dark;
   font-family:
     "Commit Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", "Liberation Mono", monospace;
@@ -61,8 +64,9 @@ body {
   position: fixed;
   z-index: 1;
   inset: 4px;
-  min-height: 0;
-  padding: clamp(2rem, 2.7vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, min(2.7vw, 6.5vh - 1.6rem), 3.5rem);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: none;
@@ -93,23 +97,28 @@ body {
   letter-spacing: 0.12em;
 }
 
+/* The sections spread over the height of the window, up to a point, and the
+   footer stays at the bottom. The sculpture takes the space that is left, so
+   the column leaves it a good part of the width. */
 .terminal {
-  width: min(100%, 42rem);
-  margin-top: clamp(2rem, 5vh, 7rem);
-}
-
-section + section {
-  margin-top: clamp(1.25rem, 2.6vh, 2.25rem);
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: clamp(0.8rem, 4vh - 1rem, 2.25rem);
+  justify-content: space-between;
+  width: min(42rem, 55vw);
+  max-height: 80rem;
+  margin-top: clamp(1rem, 8vh - 2.2rem, 7rem);
 }
 
 .about p {
   max-width: 38rem;
   margin: 0;
-  line-height: 1.65;
+  line-height: var(--line);
 }
 
 h2 {
-  margin: 0 0 clamp(0.75rem, 1.5vh, 1.4rem);
+  margin: 0 0 clamp(0.4rem, 2.4vh - 0.65rem, 1.4rem);
   color: rgb(232 232 228 / 58%);
   font: inherit;
 }
@@ -129,7 +138,7 @@ li {
   text-indent: -2ch;
   color: rgb(232 232 228 / 76%);
   overflow-wrap: anywhere;
-  line-height: 1.6;
+  line-height: var(--line);
   text-wrap: pretty;
 }
 
@@ -143,7 +152,7 @@ li a {
 }
 
 li + li {
-  margin-top: clamp(0.35rem, 0.75vh, 0.75rem);
+  margin-top: clamp(0.2rem, 0.75vh, 0.75rem);
 }
 
 a {
@@ -170,7 +179,8 @@ a:focus-visible {
 }
 
 .legal {
-  margin-top: clamp(1.5rem, 3vh, 2.75rem);
+  margin-top: auto;
+  padding-top: clamp(0.8rem, 3vh, 2.75rem);
   color: rgb(232 232 228 / 38%);
   line-height: 1.55;
 }
@@ -179,11 +189,8 @@ a:focus-visible {
   font: inherit;
 }
 
-@media (width <= 40rem) {
-  .frame {
-    padding: 2rem;
-  }
-
+/* Without room for whole links next to the sculpture, only their names show. */
+@media (width <= 40rem), (width <= 56rem) and (aspect-ratio > 4/5) {
   .url {
     display: none;
   }
@@ -191,9 +198,62 @@ a:focus-visible {
   ul {
     padding: 0;
   }
+}
+
+/* Too short to fit in any case, or with room to spare in two columns. */
+@media (height <= 35rem), (height <= 43rem) and (width >= 75rem) {
+  :root {
+    --line: 1.5rem;
+  }
+}
+
+/* Short and wide: the sections sit in two columns. */
+@media (height <= 43rem) and (width >= 75rem) {
+  .terminal {
+    display: grid;
+    flex-grow: 0;
+    grid-template: auto auto auto / 34rem 40rem;
+    gap: clamp(0.8rem, 4vh, 2.25rem) 3rem;
+    align-content: start;
+    width: 77rem;
+  }
+
+  section:nth-child(2) {
+    grid-area: 2 / 1 / span 2;
+  }
+
+  section:nth-child(3) {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  section:nth-child(4) {
+    grid-area: 3 / 2;
+  }
+}
+
+/* Tall: the sculpture sits between the name and the text, which scrolls over it
+   if both do not fit. */
+@media (aspect-ratio <= 4/5), (width <= 40rem) and (aspect-ratio <= 5/4) {
+  .frame {
+    padding: 2rem;
+  }
+
+  .identity {
+    flex: 1 0 auto;
+  }
 
   .terminal {
-    margin-top: 46svh;
+    flex: none;
+    gap: clamp(1.2rem, 8vh - 5.4rem, 2.25rem);
+    width: min(100%, 42rem);
+    max-height: none;
+    margin-top: 25svh;
+  }
+}
+
+@media (width <= 40rem) and (aspect-ratio <= 5/4) {
+  .terminal {
+    margin-top: min(46svh, 82vw);
   }
 }
 

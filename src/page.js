@@ -11,6 +11,7 @@ addToLibrary({
   page_attach: () => {
     const canvas = GLctx.canvas;
     const frame = document.querySelector(".frame");
+    const name = document.querySelector("header").lastElementChild;
     const text = document.querySelector("main");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -24,9 +25,12 @@ addToLibrary({
     };
 
     const on_resize = () => {
-      const { left, width, height } = canvas.getBoundingClientRect();
-      const edge = (text.getBoundingClientRect().right - left) / width;
-      _on_resize(width, height, devicePixelRatio, edge);
+      const { left, top, width, height } = canvas.getBoundingClientRect();
+      const { right, top: text_top } = text.getBoundingClientRect();
+      const { bottom } = name.getBoundingClientRect();
+      const scrolled = frame.scrollTop - top;
+      const room = [right - left, bottom + scrolled, text_top + scrolled];
+      _on_resize(width, height, devicePixelRatio, ...room);
       wake();
     };
     const on_scroll = () => {
@@ -38,16 +42,13 @@ addToLibrary({
       wake();
     };
 
-    // Links keep their clicks, and text beside the sculpture can be selected.
-    const is_turnable = ({ target, clientX }) => {
-      const { right } = text.getBoundingClientRect();
-      return !target.closest("a") && (right > 0.75 * innerWidth || clientX > right);
-    };
-    const is_text = ({ target }) => !!target.closest("main, footer");
     const position = ({ clientX, clientY }) => {
       const { left, top } = canvas.getBoundingClientRect();
       return [clientX - left, clientY - top];
     };
+    // Links keep their clicks, and text beside the sculpture can be selected.
+    const is_turnable = (at) => !at.target.closest("a") && !!_is_turnable(...position(at));
+    const is_text = ({ target }) => !!target.closest("main, footer");
     const show_grip = (cursor) => {
       frame.style.cursor = cursor;
       frame.style.userSelect = _is_held() ? "none" : "";
@@ -87,6 +88,8 @@ addToLibrary({
     };
 
     addEventListener("resize", on_resize);
+    // The text also changes size on its own, when its fonts arrive.
+    new ResizeObserver(on_resize).observe(text);
     motion.addEventListener("change", on_motion_preference);
     frame.addEventListener("scroll", on_scroll, { passive: true });
     for (const type of ["pointerdown", "pointermove", "pointerup", "pointercancel"]) {
@@ -110,5 +113,6 @@ addToLibrary({
     "on_lift",
     "is_held",
     "is_on_sculpture",
+    "is_turnable",
   ],
 });

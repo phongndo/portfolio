@@ -8,15 +8,17 @@
 
 namespace portfolio {
 
-// The canvas as the page lays it out, in CSS pixels.
+// The canvas and the text over it as the page lays them out, in CSS pixels from
+// the canvas's upper left.
 struct Viewport final {
   float width{1.0F};
   float height{1.0F};
   float pixel_ratio{1.0F};
-  // The right edge of the left-aligned text column, as a fraction of the width.
-  float text_edge{};
-
-  [[nodiscard]] constexpr float aspect() const { return width / height; }
+  // The right edge of the left-aligned text.
+  float text_right{};
+  // The room between the name and the text below it, before any scrolling.
+  float name_bottom{};
+  float text_top{};
 };
 
 // The canvas's drawing buffer, in device pixels.
@@ -43,36 +45,41 @@ struct Extent final {
   }
 };
 
-// Where the sculpture sits: beside the text on wide screens. On narrow ones the
-// text fills the width, so the sculpture sits in the upper half, under the
-// name, sized to the width; the text starts below it and scrolls over it.
+// Where the sculpture sits: in the larger of the two spaces that the text leaves
+// free, beside it or between it and the name, and no larger than fits there.
+// When the text does not fit under the sculpture, it scrolls over it.
 struct Placement final {
-  // From 0 on wide screens to 1 on narrow ones.
-  float narrow{};
-  // The center, as fractions of the canvas's width and height from its lower left.
+  // Whether the sculpture is above the text instead of beside it.
+  bool above{};
+  // The center, in CSS pixels from the canvas's upper left, and the radius.
   Vec2 center;
-  // The focal length of the shader's camera, in half heights of the canvas.
-  float focal{};
+  float radius{};
 
   [[nodiscard]] static Placement arrange(const Viewport &viewport) {
-    constexpr auto focal_length = 2.05F;
-    const auto edge = viewport.text_edge;
-    const auto narrow = smoothstep(0.62F, 0.80F, edge);
-    return {.narrow = narrow,
-            .center = {.x = std::lerp(0.5F * (edge + 1.0F) + 0.02F, 0.5F, narrow),
-                       .y = std::lerp(0.5F, 0.63F, narrow)},
-            .focal = focal_length * std::lerp(1.0F, 1.22F * viewport.aspect(), narrow)};
+    const auto [width, height, pixel_ratio, text_right, name_bottom, text_top] = viewport;
+    const auto beside = width - text_right;
+    const auto between = text_top - name_bottom;
+    if (std::min(between, width) > std::min(beside, height)) {
+      return {.above = true,
+              .center = {.x = 0.5F * width, .y = 0.5F * (name_bottom + text_top)},
+              .radius = std::min(0.4F * width, 0.46F * between)};
+    }
+    // With room to spare, it sits a little right of the middle.
+    const auto radius = std::max(1.0F, std::min(0.326F * height, 0.42F * beside));
+    const auto shift = std::clamp(0.45F * beside - radius, 0.0F, 0.02F * width);
+    return {.center = {.x = text_right + 0.5F * beside + shift, .y = 0.5F * height},
+            .radius = radius};
   }
 
-  // Whether a point, in CSS pixels from the canvas's upper left, is on the
-  // sculpture. The sculpture is cut to a unit sphere, which from the shader's
+  // The focal length, in half heights of the canvas, that shows the sculpture at
+  // its radius. The sculpture is cut to a unit sphere, which from the shader's
   // camera at distance d spans an angle whose tangent is 1 / sqrt(d^2 - 1).
-  [[nodiscard]] bool covers(Vec2 point, const Viewport &viewport) const {
+  [[nodiscard]] float focal(const Viewport &viewport) const {
     constexpr auto camera_distance = 3.3F;
-    const auto radius = 0.5F * focal / std::sqrt(camera_distance * camera_distance - 1.0F);
-    const Vec2 middle{.x = center.x * viewport.width, .y = (1.0F - center.y) * viewport.height};
-    return (point - middle).length() < radius * viewport.height;
+    return 2.0F * radius / viewport.height * std::sqrt(camera_distance * camera_distance - 1.0F);
   }
+
+  [[nodiscard]] bool covers(Vec2 point) const { return (point - center).length() < radius; }
 };
 
 } // namespace portfolio

@@ -23,9 +23,14 @@ extern "C" {
 
 EMSCRIPTEN_KEEPALIVE bool on_frame(double now) { return renderer->frame(now); }
 
-EMSCRIPTEN_KEEPALIVE void on_resize(float width, float height, float pixel_ratio, float text_edge) {
-  renderer->resize(
-      {.width = width, .height = height, .pixel_ratio = pixel_ratio, .text_edge = text_edge});
+EMSCRIPTEN_KEEPALIVE void on_resize(float width, float height, float pixel_ratio, float text_right,
+                                    float name_bottom, float text_top) {
+  renderer->resize({.width = width,
+                    .height = height,
+                    .pixel_ratio = pixel_ratio,
+                    .text_right = text_right,
+                    .name_bottom = name_bottom,
+                    .text_top = text_top});
 }
 
 EMSCRIPTEN_KEEPALIVE void on_scroll(float viewports) { renderer->scroll(viewports); }
@@ -50,6 +55,8 @@ EMSCRIPTEN_KEEPALIVE void on_lift(int pointer, bool cancelled) {
 EMSCRIPTEN_KEEPALIVE bool is_held() { return renderer->held(); }
 
 EMSCRIPTEN_KEEPALIVE bool is_on_sculpture(float x, float y) { return renderer->covers({x, y}); }
+
+EMSCRIPTEN_KEEPALIVE bool is_turnable(float x, float y) { return renderer->turnable({x, y}); }
 }
 
 int main() {

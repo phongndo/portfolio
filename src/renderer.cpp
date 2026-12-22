@@ -28,7 +28,7 @@ struct alignas(16) Scene final {
   float time;
   float scroll;
   float text_edge;
-  float narrow;
+  float above;
 };
 static_assert(sizeof(Scene) == 64);
 
@@ -38,7 +38,7 @@ static_assert(sizeof(Scene) == 64);
 constexpr auto drift_interval = 13.0;
 // After a pause, such as a hidden tab, the scene moves on by at most this many seconds.
 constexpr auto maximum_step = 0.1;
-// On narrow screens, once the text has scrolled this far over the sculpture, in
+// Once the text has scrolled this far over a sculpture above it, in
 // viewport heights, its motion pauses until the visitor scrolls back.
 constexpr auto resting_scroll = 0.75F;
 
@@ -84,7 +84,7 @@ bool Renderer::frame(double now) {
     return status == graphics::Program::Status::compiling;
   }
 
-  const auto resting = placement_.narrow > 0.5F && scroll_ > resting_scroll;
+  const auto resting = placement_.above && scroll_ > resting_scroll;
   const auto drifting = !still_ && !resting;
   const auto interval = (now - std::exchange(last_frame_, now)) / 1000.0;
   if (drifting && resolution_.adapt(interval)) {
@@ -122,12 +122,13 @@ void Renderer::draw() const {
       .orientation = turntable_.orientation(),
       .resolution = {.x = static_cast<float>(extent_.width),
                      .y = static_cast<float>(extent_.height)},
-      .center = placement_.center,
-      .focal = placement_.focal,
+      .center = {.x = placement_.center.x / viewport_.width,
+                 .y = 1.0F - placement_.center.y / viewport_.height},
+      .focal = placement_.focal(viewport_),
       .time = static_cast<float>(time_),
       .scroll = scroll_,
-      .text_edge = viewport_.text_edge,
-      .narrow = placement_.narrow,
+      .text_edge = viewport_.text_right / viewport_.width,
+      .above = placement_.above ? 1.0F : 0.0F,
   }};
   uniforms_.write(std::as_bytes(std::span{scene}));
   // One triangle, which the vertex shader makes cover the canvas.

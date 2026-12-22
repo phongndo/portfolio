@@ -1,7 +1,6 @@
 #ifndef PORTFOLIO_GEOMETRY_HPP
 #define PORTFOLIO_GEOMETRY_HPP
 
-#include <algorithm>
 #include <cmath>
 
 namespace portfolio {
@@ -60,11 +59,6 @@ struct Quaternion final {
         .normalized();
   }
 };
-
-[[nodiscard]] constexpr float smoothstep(float edge0, float edge1, float value) {
-  const auto t = std::clamp((value - edge0) / (edge1 - edge0), 0.0F, 1.0F);
-  return t * t * (3.0F - 2.0F * t);
-}
 
 } // namespace portfolio
 

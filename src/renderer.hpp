@@ -30,7 +30,11 @@ public:
   void move(Gesture::Pointer pointer, Vec2 at);
   void lift(Gesture::Pointer pointer, bool cancelled);
   [[nodiscard]] bool held() const { return gesture_.holding(); }
-  [[nodiscard]] bool covers(Vec2 at) const { return placement_.covers(at, viewport_); }
+  [[nodiscard]] bool covers(Vec2 at) const { return placement_.covers(at); }
+  // Whether a drag from a point may turn the sculpture, or is left to the text.
+  [[nodiscard]] bool turnable(Vec2 at) const {
+    return placement_.above || at.x > viewport_.text_right;
+  }
 
   // Draws if there is something new to see, given the time in milliseconds, and
   // reports whether to ask for another frame.

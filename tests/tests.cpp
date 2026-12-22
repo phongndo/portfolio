@@ -59,15 +59,32 @@ void test_layout() {
   check(Extent::cover({.width = 1000, .height = 500, .pixel_ratio = 1}, 0.5F) ==
         Extent{.width = 500, .height = 250});
 
-  const Viewport wide{.width = 1440, .height = 900, .pixel_ratio = 1, .text_edge = 0.4F};
-  const auto beside = Placement::arrange(wide);
-  check(beside.narrow == 0.0F);
-  check(beside.covers({beside.center.x * 1440.0F, 450.0F}, wide));
-  check(!beside.covers({100.0F, 450.0F}, wide));
+  const auto beside = Placement::arrange(
+      {.width = 1430, .height = 890, .text_right = 565, .name_bottom = 90, .text_top = 135});
+  check(!beside.above && near(beside.center.y, 445.0F));
+  check(beside.covers(beside.center) && !beside.covers({.x = 565.0F, .y = 445.0F}));
 
-  const Viewport phone{.width = 390, .height = 800, .pixel_ratio = 3, .text_edge = 0.92F};
-  check(Placement::arrange(phone).narrow == 1.0F);
-  check(near(Placement::arrange(phone).center.x, 0.5F));
+  const auto above = Placement::arrange(
+      {.width = 380, .height = 834, .text_right = 350, .name_bottom = 80, .text_top = 468});
+  check(above.above && near(above.center.x, 190.0F));
+
+  // In a window of any shape, the sculpture stays inside it and off the text.
+  for (const auto width : {310.0F, 560.0F, 760.0F, 1000.0F, 1920.0F, 3430.0F}) {
+    for (const auto height : {310.0F, 660.0F, 1000.0F, 1900.0F}) {
+      for (const auto text_right : {0.6F * width, width - 30.0F}) {
+        const auto text_top = 80.0F + 0.4F * height;
+        const auto [is_above, center, radius] = Placement::arrange({.width = width,
+                                                                    .height = height,
+                                                                    .text_right = text_right,
+                                                                    .name_bottom = 80.0F,
+                                                                    .text_top = text_top});
+        check(radius > 0.0F && center.x + radius <= width);
+        check(is_above ? center.x >= radius && center.y - radius >= 80.0F &&
+                             center.y + radius <= text_top
+                       : center.x - radius >= text_right && center.y >= radius);
+      }
+    }
+  }
 }
 
 void test_turntable() {
