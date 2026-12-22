@@ -25,6 +25,11 @@
 /favicon.*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# The same content as the page, so searches should lead there.
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://phong.computer/>; rel="canonical"
+
 # Link previews may load the card from other sites.
 /og.jpg
   ! Cross-Origin-Resource-Policy

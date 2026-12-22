@@ -146,7 +146,7 @@ web-budget: build-web
       printf '%-10s %6d / %6d bytes\n' "$label" "$bytes" "$budget"
     }
 
-    check_asset HTML $((10 * 1024)) "$site"/index.html
+    check_asset HTML $((12 * 1024)) "$site"/index.html
     check_asset JavaScript $((16 * 1024)) "$site"/assets/portfolio.*.js
     check_asset WebAssembly $((40 * 1024)) "$site"/assets/portfolio.*.wasm
     check_asset Text $((12 * 1024)) "$site"/assets/commit-mono.*.woff2

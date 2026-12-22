@@ -40,5 +40,5 @@ jobs:
           --header 'Content-Type: application/json; charset=utf-8'
           --data '{"host":"phong.computer","key":"e7c1deba55693f3543af19e2815bbff3",
           "keyLocation":"https://phong.computer/e7c1deba55693f3543af19e2815bbff3.txt",
-          "urlList":["https://phong.computer/","https://phong.computer/llms.txt"]}'
+          "urlList":["https://phong.computer/"]}'
           || echo "::warning::IndexNow did not accept the update"
