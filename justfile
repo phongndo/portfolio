@@ -51,7 +51,7 @@ watch host="127.0.0.1" port="8080":
       --watch web \
       --watch CMakeLists.txt \
       --watch CMakePresets.json \
-      --exts cpp,hpp,html,css,txt,json \
+      --exts cpp,hpp,vert,frag,js,html,css,txt,json \
       --debounce 100ms \
       -- just build-web &
     watcher_pid=$!
@@ -69,14 +69,14 @@ fmt:
     clang-format -i $(git ls-files -co --exclude-standard '*.cpp' '*.hpp')
     cmake-format -i CMakeLists.txt
     nixfmt flake.nix
-    oxfmt --write alchemy.run.ts package.json tsconfig.json CMakePresets.json '.github/**/*.yml' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
+    oxfmt --write alchemy.run.ts package.json tsconfig.json CMakePresets.json '.github/**/*.yml' 'src/**/*.js' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
 
 fmt-check:
     just --fmt --check
     clang-format --dry-run --Werror $(git ls-files -co --exclude-standard '*.cpp' '*.hpp')
     cmake-format --check CMakeLists.txt
     nixfmt --check flake.nix
-    oxfmt --check alchemy.run.ts package.json tsconfig.json CMakePresets.json '.github/**/*.yml' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
+    oxfmt --check alchemy.run.ts package.json tsconfig.json CMakePresets.json '.github/**/*.yml' 'src/**/*.js' 'web/**/*.{html,css}' .oxfmtrc.json .stylelintrc.json
 
 lint: configure-native configure-web
     #!/usr/bin/env bash
@@ -92,9 +92,10 @@ lint: configure-native configure-web
     if [[ ! -x "$clang_tidy" ]]; then
       clang_tidy=clang-tidy
     fi
-    env -u NIX_CFLAGS_COMPILE "$clang_tidy" --quiet src/main.cpp src/renderer.cpp -- \
+    env -u NIX_CFLAGS_COMPILE "$clang_tidy" --quiet src/main.cpp src/graphics.cpp src/renderer.cpp -- \
       -target wasm32-unknown-emscripten \
       -std=c++26 \
+      -Wno-c23-extensions \
       -nostdinc \
       -nostdinc++ \
       -isysroot "$sysroot" \
@@ -147,8 +148,8 @@ web-budget: build-web
     }
 
     check_asset HTML $((12 * 1024)) "$site"/index.html
-    check_asset JavaScript $((16 * 1024)) "$site"/assets/portfolio.*.js
-    check_asset WebAssembly $((40 * 1024)) "$site"/assets/portfolio.*.wasm
+    check_asset JavaScript $((6 * 1024)) "$site"/assets/portfolio.*.js
+    check_asset WebAssembly $((12 * 1024)) "$site"/assets/portfolio.*.wasm
     check_asset Text $((12 * 1024)) "$site"/assets/commit-mono.*.woff2
     check_asset Headings $((6 * 1024)) "$site"/assets/commit-mono-bold.*.woff2
 

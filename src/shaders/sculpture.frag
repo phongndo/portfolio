@@ -1,20 +1,4 @@
-#ifndef PORTFOLIO_SHADERS_HPP
-#define PORTFOLIO_SHADERS_HPP
-
-namespace portfolio::shaders {
-
-inline constexpr auto vertex = R"glsl(#version 300 es
-
-const vec2 positions[3] = vec2[](
-    vec2(-1.0, -1.0),
-    vec2( 3.0, -1.0),
-    vec2(-1.0,  3.0)
-);
-
-void main() {
-  gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);
-}
-)glsl";
+#version 300 es
 
 // A three-dimensional slice of a four-dimensional surface, the zero set of
 //   F(x, y, z, w) = G(x, y, z) cos w + P(x, y, z) sin w,
@@ -25,26 +9,27 @@ void main() {
 // the surface turns from one shape into the other in waves across it. It is
 // drawn as a thin sheet cut to a sphere that holds still, unless the visitor
 // turns it; the motion through the fourth dimension turns with it.
-inline constexpr auto fragment = R"glsl(#version 300 es
 
 precision highp float;
 
-uniform vec2 u_resolution;
-// Seconds since an arbitrary start; it stands still when motion is reduced.
-uniform float u_time;
-// The right edge of the left-aligned text column, as a fraction of the width.
-uniform float u_text_edge;
-// Where the renderer placed the sculpture: from 0 beside the text on wide
-// screens to 1 above it on narrow ones, its center as a fraction of the
-// resolution, and the camera's focal length.
-uniform float u_narrow;
-uniform vec2 u_center;
-uniform float u_focal;
-// The sculpture's orientation, a rotation from its own axes to the view's,
-// built from the quaternion the visitor turns by dragging.
-uniform mat3 u_orientation;
-// How far the page has scrolled, in viewport heights.
-uniform float u_scroll;
+// Everything the picture depends on, laid out as Scene in renderer.cpp.
+layout(std140) uniform Scene {
+  // The unit quaternion that turns the sculpture's axes to the view's.
+  vec4 orientation;
+  // The canvas in pixels, and the sculpture's center as a fraction of it.
+  vec2 resolution;
+  vec2 center;
+  float focal;
+  // Seconds since an arbitrary start; it stands still when motion is reduced.
+  float time;
+  // How far the page has scrolled, in viewport heights.
+  float scroll;
+  // The right edge of the text column, as a fraction of the width.
+  float text_edge;
+  // From 0 with the sculpture beside the text on wide screens to 1 with it
+  // above the text on narrow ones.
+  float narrow;
+};
 
 out vec4 fragment_color;
 
@@ -97,25 +82,26 @@ vec3 sheet_normal(vec3 point) {
   return normalize(sign(field(at)) * gradient);
 }
 
+vec3 to_sculpture(vec3 view) {
+  vec3 axis = -orientation.xyz;
+  return view + 2.0 * cross(axis, cross(axis, view) + orientation.w * view);
+}
+
 void main() {
-  vec2 uv = gl_FragCoord.xy / u_resolution;
-  float time = u_time;
+  vec2 uv = gl_FragCoord.xy / resolution;
   offset_w = 0.16 * time;
   float tilt_x = 0.60 * sin(0.070 * time);
   float tilt_y = 0.50 * sin(0.053 * time + 1.3);
   tilt = vec4(cos(tilt_x), sin(tilt_x), cos(tilt_y), sin(tilt_y));
 
-  float narrow = u_narrow;
-  float focal = u_focal;
-  vec2 screen = (gl_FragCoord.xy - u_center * u_resolution) / (0.5 * u_resolution.y);
+  vec2 screen = (gl_FragCoord.xy - center * resolution) / (0.5 * resolution.y);
 
   // The camera looks down -z from +z. Rather than turn the sculpture, carry
   // the camera into the sculpture's own axes, where its surface is defined.
-  mat3 to_sculpture = transpose(u_orientation);
-  vec3 eye = to_sculpture * vec3(0.0, 0.0, camera_distance);
-  vec3 right = to_sculpture * vec3(1.0, 0.0, 0.0);
-  vec3 up = to_sculpture * vec3(0.0, 1.0, 0.0);
-  vec3 forward = to_sculpture * vec3(0.0, 0.0, -1.0);
+  vec3 eye = to_sculpture(vec3(0.0, 0.0, camera_distance));
+  vec3 right = to_sculpture(vec3(1.0, 0.0, 0.0));
+  vec3 up = to_sculpture(vec3(0.0, 1.0, 0.0));
+  vec3 forward = to_sculpture(vec3(0.0, 0.0, -1.0));
   vec3 direction = normalize(focal * forward + screen.x * right + screen.y * up);
 
   // March only inside the sphere that bounds the sculpture. Remember where
@@ -123,7 +109,7 @@ void main() {
   // so silhouettes can be anti-aliased.
   float along = -dot(eye, direction);
   float miss_squared = dot(eye, eye) - along * along;
-  float pixel = 2.0 / (u_resolution.y * focal);
+  float pixel = 2.0 / (resolution.y * focal);
   float shade = 0.0;
   float halo = exp(-max(sqrt(max(miss_squared, 0.0)) - 1.0, 0.0) * 3.2);
   if (miss_squared < 1.0) {
@@ -189,8 +175,8 @@ void main() {
   // The sculpture recedes behind the text: beside the column on wide screens,
   // and as the text scrolls over it on narrow ones. Everything fades toward
   // the frame, over a faint glow around the sculpture.
-  float beside = mix(0.30, 1.0, smoothstep(u_text_edge - 0.04, u_text_edge + 0.14, uv.x));
-  float under = mix(1.0, 0.28, smoothstep(0.06, 0.45, u_scroll));
+  float beside = mix(0.30, 1.0, smoothstep(text_edge - 0.04, text_edge + 0.14, uv.x));
+  float under = mix(1.0, 0.28, smoothstep(0.06, 0.45, scroll));
   float clearing = mix(beside, under, narrow);
   vec2 edge_in = smoothstep(vec2(0.0), vec2(0.08), uv);
   vec2 edge_out = smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
@@ -198,8 +184,3 @@ void main() {
   float background = 0.022 + 0.020 * halo * clearing;
   fragment_color = vec4(vec3((background + shade * clearing) * frame), 1.0);
 }
-)glsl";
-
-} // namespace portfolio::shaders
-
-#endif

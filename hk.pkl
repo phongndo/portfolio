@@ -11,6 +11,7 @@ local project = new Mapping<String, Step> {
       "tsconfig.json",
       "**/*.cpp",
       "**/*.hpp",
+      "src/**/*.js",
       "CMakeLists.txt",
       "flake.nix",
       "CMakePresets.json",

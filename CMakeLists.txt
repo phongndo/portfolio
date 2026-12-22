@@ -27,22 +27,38 @@ if(NOT EMSCRIPTEN)
 endif()
 
 # The page's script and WebAssembly module. tools/build_site.cpp puts them on the page.
-add_executable(portfolio src/main.cpp src/renderer.cpp)
-target_compile_options(portfolio PRIVATE -Oz -flto)
+add_executable(portfolio src/main.cpp src/graphics.cpp src/renderer.cpp)
+# C++26 has #embed, but Clang 22 still calls it an extension from C23.
+target_compile_options(portfolio PRIVATE -Oz -flto -fno-exceptions -fno-rtti -Wno-c23-extensions)
 target_link_options(
   portfolio
   PRIVATE
   -Oz
   -flto
   "SHELL:--closure 1"
-  "SHELL:-sINCOMING_MODULE_JS_API=[]"
-  "SHELL:-sENVIRONMENT=web"
-  "SHELL:-sFILESYSTEM=0"
-  "SHELL:-sMALLOC=emmalloc"
-  "SHELL:-sEXIT_RUNTIME=0"
-  "SHELL:-sINITIAL_HEAP=1048576"
-  "SHELL:-sALLOW_MEMORY_GROWTH=0"
-  "SHELL:-sMIN_WEBGL_VERSION=2"
-  "SHELL:-sMAX_WEBGL_VERSION=2"
+  "SHELL:--js-library ${PROJECT_SOURCE_DIR}/src/page.js"
+  -lwebgl.js
+  -sENVIRONMENT=web
+  # The runtime takes options from a global of this name. It needs none, and this one is always
+  # there.
+  -sEXPORT_NAME=self
+  -sMINIMAL_RUNTIME
+  -sMINIMAL_RUNTIME_STREAMING_WASM_INSTANTIATION
+  -sDYNAMIC_EXECUTION=0
+  # glGetProgramInfoLog needs this but forgets to ask for it.
+  "-sDEFAULT_LIBRARY_FUNCS_TO_INCLUDE=$stringToUTF8"
+  -sMIN_WEBGL_VERSION=2
+  -sMAX_WEBGL_VERSION=2
+  -sGL_TRACK_ERRORS=0
+  -sGL_ENABLE_GET_PROC_ADDRESS=0
+  -sGL_SUPPORT_AUTOMATIC_ENABLE_EXTENSIONS=0
+  -sGL_SUPPORT_SIMPLE_ENABLE_EXTENSIONS=0
+  -sGL_WORKAROUND_SAFARI_GETCONTEXT_BUG=0
+  # Nothing allocates, so one 64 KiB page holds the data and the stack.
+  -sMALLOC=none
+  -sINITIAL_MEMORY=65536
+  -sSTACK_SIZE=16384
 )
-set_target_properties(portfolio PROPERTIES SUFFIX ".js")
+set_target_properties(
+  portfolio PROPERTIES SUFFIX ".js" LINK_DEPENDS "${PROJECT_SOURCE_DIR}/src/page.js"
+)
