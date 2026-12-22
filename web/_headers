@@ -12,10 +12,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# A visitor who returns within a day sees the page at once, while the browser checks for a newer one.
+# Always fetched fresh, so a returning visitor never sees an older version.
 # Cloudflare sends the links ahead of the page as early hints.
 /
-  Cache-Control: public, max-age=0, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
   Link: </fonts/commit-mono.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
   Link: </fonts/commit-mono-bold.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
   Link: </portfolio.js>; rel=modulepreload
